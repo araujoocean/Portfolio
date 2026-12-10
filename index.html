@@ -21,12 +21,12 @@
   --line: rgba(7, 8, 9, 0.15);
   --soft: #eae8e1;
   --footer: #efeee9;
-  --pill-bg: rgba(14, 16, 20, 0.56);
-  --pill-text: rgba(255, 255, 255, 0.78);
+  --pill-bg: rgba(14, 16, 20, 0.34);
+  --pill-text: rgba(255, 255, 255, 0.82);
   --pill-active-text: #ffffff;
-  --pill-border: rgba(255, 255, 255, 0.22);
-  --aura-1: rgba(19, 58, 99, 0.26);
-  --aura-2: rgba(92, 146, 204, 0.32);
+  --pill-border: rgba(255, 255, 255, 0.24);
+  --lamp-light: rgba(92, 146, 204, 0.44);
+  --lamp-core: rgba(19, 58, 99, 0.28);
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-liquid: cubic-bezier(0.32, 1.28, 0.48, 1);
 }
@@ -41,12 +41,12 @@ body.dark {
   --line: rgba(243, 242, 238, 0.14);
   --soft: #16191f;
   --footer: #08090b;
-  --pill-bg: rgba(24, 28, 36, 0.52);
-  --pill-text: rgba(243, 242, 238, 0.72);
+  --pill-bg: rgba(24, 28, 36, 0.32);
+  --pill-text: rgba(243, 242, 238, 0.76);
   --pill-active-text: #0b0c0e;
-  --pill-border: rgba(255, 255, 255, 0.16);
-  --aura-1: rgba(138, 184, 230, 0.22);
-  --aura-2: rgba(45, 92, 143, 0.30);
+  --pill-border: rgba(255, 255, 255, 0.18);
+  --lamp-light: rgba(138, 184, 230, 0.30);
+  --lamp-core: rgba(45, 92, 143, 0.34);
 }
 
 * {
@@ -107,7 +107,7 @@ button {
   font-weight: 700;
 }
 
-/* TOP BRAND BAR */
+/* TOP BRAND BAR (SOME COM BLUR AO ROLAR A 1ª PARTE) */
 
 .top-brand {
   position: fixed;
@@ -120,6 +120,16 @@ button {
   align-items: center;
   z-index: 900;
   pointer-events: none;
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.55s var(--ease-fluid), filter 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
+}
+
+.top-brand.is-hidden {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate3d(0, -10px, 0);
 }
 
 .top-brand a {
@@ -162,28 +172,28 @@ button {
   border-radius: 999px;
   background: var(--pill-bg);
   border: 1px solid var(--pill-border);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition: background .45s var(--ease-fluid), border-color .6s var(--ease-fluid), box-shadow .6s var(--ease-fluid), transform .5s var(--ease-fluid);
 }
 
 /* LUZ NO HEADER QUANDO CHEGA AO FIM DA PÁGINA */
 .floating-header.at-bottom .pill-nav {
-  border-color: rgba(138, 184, 230, 0.68);
+  border-color: rgba(138, 184, 230, 0.75);
   box-shadow:
     0 20px 48px rgba(19, 58, 99, 0.35),
-    0 0 28px rgba(138, 184, 230, 0.38),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    0 0 32px rgba(138, 184, 230, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
   transform: translateY(-3px);
 }
 
 body.dark .floating-header.at-bottom .pill-nav {
-  border-color: rgba(138, 184, 230, 0.75);
+  border-color: rgba(138, 184, 230, 0.8);
   box-shadow:
     0 20px 52px rgba(0, 0, 0, 0.55),
-    0 0 34px rgba(138, 184, 230, 0.32),
-    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    0 0 38px rgba(138, 184, 230, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.38);
 }
 
 .theme-toggle {
@@ -191,7 +201,7 @@ body.dark .floating-header.at-bottom .pill-nav {
   height: 34px;
   border-radius: 999px;
   border: 0;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -203,7 +213,7 @@ body.dark .floating-header.at-bottom .pill-nav {
 }
 
 .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.26);
   transform: rotate(22deg);
 }
 
@@ -212,9 +222,11 @@ body.dark .floating-header.at-bottom .pill-nav {
   display: flex;
   align-items: center;
   gap: 2px;
+  overflow: hidden;
+  border-radius: 999px;
 }
 
-/* GOTA DESLIZANTE (LIQUID PILL) */
+/* GOTA DESLIZANTE SEMPRE CONTIDA DENTRO DA BARRA */
 .nav-indicator {
   position: absolute;
   top: 0;
@@ -227,27 +239,26 @@ body.dark .floating-header.at-bottom .pill-nav {
   transform-origin: center center;
   will-change: transform, width;
   transition:
-    transform 0.52s var(--ease-liquid),
-    width 0.52s var(--ease-liquid),
-    background 0.4s var(--ease-fluid),
-    box-shadow 0.4s var(--ease-fluid);
+    transform 0.5s var(--ease-liquid),
+    width 0.5s var(--ease-liquid),
+    background 0.4s var(--ease-fluid);
 }
 
 .nav-indicator.is-morphing {
-  animation: dropletStretch 0.52s var(--ease-liquid);
+  animation: dropletPulse 0.5s var(--ease-liquid);
 }
 
-@keyframes dropletStretch {
+@keyframes dropletPulse {
   0% {
     scale: 1 1;
     border-radius: 999px;
   }
-  38% {
-    scale: 1.24 0.84;
-    border-radius: 42px;
+  40% {
+    scale: 1.07 0.88;
+    border-radius: 999px;
   }
-  72% {
-    scale: 0.94 1.05;
+  75% {
+    scale: 0.98 1.03;
     border-radius: 999px;
   }
   100% {
@@ -279,7 +290,7 @@ body.dark .floating-header.at-bottom .pill-nav {
   font-weight: 600;
 }
 
-/* HERO & LUZ QUE SOME AO DESCER */
+/* HERO & LUZ ÚNICA NO TOPO (LÂMPADA QUE DESLIGA AO ROLAR) */
 
 .hero {
   min-height: 100vh;
@@ -293,40 +304,20 @@ body.dark .floating-header.at-bottom .pill-nav {
   overflow: hidden;
 }
 
-.hero-aura {
-  position: fixed;
-  inset: 0;
+.top-lamp {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 960px);
+  height: 460px;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
   opacity: 1;
-  will-change: opacity;
-  transition: opacity 0.15s linear;
-}
-
-.aura-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(115px);
-  will-change: transform;
-}
-
-.aura-orb.one {
-  width: min(68vw, 760px);
-  height: min(68vw, 760px);
-  top: -12%;
-  left: 14%;
-  background: radial-gradient(circle, var(--aura-2) 0%, transparent 70%);
-  animation: driftOne 16s ease-in-out infinite alternate;
-}
-
-.aura-orb.two {
-  width: min(58vw, 640px);
-  height: min(58vw, 640px);
-  top: 8%;
-  right: 10%;
-  background: radial-gradient(circle, var(--aura-1) 0%, transparent 72%);
-  animation: driftTwo 20s ease-in-out infinite alternate;
+  filter: blur(85px);
+  will-change: opacity, filter;
+  background: radial-gradient(ellipse 65% 55% at 50% 0%, var(--lamp-light) 0%, var(--lamp-core) 45%, transparent 75%);
+  transition: opacity 0.14s linear, filter 0.14s linear;
 }
 
 /* LUZES PONTUAIS EM SEÇÕES ESPECÍFICAS */
@@ -351,7 +342,7 @@ body.dark .floating-header.at-bottom .pill-nav {
   height: min(56vw, 640px);
   top: 18%;
   right: -12%;
-  background: radial-gradient(circle, var(--aura-2) 0%, transparent 72%);
+  background: radial-gradient(circle, var(--lamp-core) 0%, transparent 72%);
 }
 
 .section-glow.contact-glow {
@@ -360,19 +351,7 @@ body.dark .floating-header.at-bottom .pill-nav {
   bottom: -24%;
   left: 50%;
   margin-left: calc(min(62vw, 720px) / -2);
-  background: radial-gradient(circle, var(--aura-1) 0%, transparent 70%);
-}
-
-@keyframes driftOne {
-  0% { transform: translate3d(-4%, -3%, 0) scale(1); }
-  50% { transform: translate3d(6%, 5%, 0) scale(1.08); }
-  100% { transform: translate3d(-2%, 8%, 0) scale(0.96); }
-}
-
-@keyframes driftTwo {
-  0% { transform: translate3d(4%, 2%, 0) scale(1.04); }
-  50% { transform: translate3d(-7%, -4%, 0) scale(0.95); }
-  100% { transform: translate3d(3%, -6%, 0) scale(1.06); }
+  background: radial-gradient(circle, var(--lamp-light) 0%, transparent 70%);
 }
 
 .hero-content {
@@ -947,7 +926,7 @@ footer {
   }
 }
 
-/* MOBILE */
+/* TABLET / MOBILE */
 
 @media(max-width: 860px) {
   .about-grid {
@@ -975,33 +954,41 @@ footer {
   }
 
   .floating-header {
-    bottom: 18px;
-    max-width: calc(100vw - 16px);
+    bottom: 16px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    display: flex;
+    justify-content: center;
   }
 
   .pill-nav {
-    padding: 5px;
-    gap: 2px;
+    width: 100%;
+    max-width: 420px;
+    justify-content: space-between;
+    padding: 4px;
+    gap: 0;
   }
 
   .theme-toggle {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     font-size: 12px;
+    margin-right: 2px;
   }
 
   .nav-links {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
+    flex: 1;
+    justify-content: space-between;
+    gap: 0;
   }
 
   .nav-links a {
-    padding: 7px 10px;
-    font-size: 11px;
+    padding: 7px 6px;
+    font-size: 10px;
+    letter-spacing: -0.1px;
+    text-align: center;
   }
 
   .hero {
@@ -1113,7 +1100,7 @@ footer {
   }
 
   footer {
-    padding-bottom: 96px;
+    padding-bottom: 92px;
   }
 
   .footer-content {
@@ -1126,14 +1113,8 @@ footer {
 
 <body>
 
-<!-- LUZ DA CAPA (SOME CONFORME VOCÊ ROLA PARA BAIXO) -->
-<div class="hero-aura" id="heroAura" aria-hidden="true">
-  <div class="aura-orb one"></div>
-  <div class="aura-orb two"></div>
-</div>
-
-<!-- ASSINATURA DISCRETA NO TOPO -->
-<div class="top-brand">
+<!-- ASSINATURA NO TOPO (APENAS NO INÍCIO, SOME COM BLUR AO ROLAR A 1ª PARTE) -->
+<div class="top-brand" id="topBrand">
   <a href="#inicio">Ocean<span>Studio</span>®</a>
   <span class="top-status">ADRIAN ARAÚJO · 2026</span>
 </div>
@@ -1159,6 +1140,8 @@ footer {
 
   <!-- CAPA -->
   <section class="hero" id="inicio">
+    <div class="top-lamp" id="topLamp" aria-hidden="true"></div>
+
     <div class="hero-content reveal">
       <p class="hero-overline">DIREÇÃO CRIATIVA · TECNOLOGIA · EXPERIÊNCIA DIGITAL</p>
 
@@ -1474,9 +1457,11 @@ footer {
     setTheme(theme);
   });
 
-  // INDICADOR GOTA DESLIZANTE + CONTROLE DE LUZES POR ZONA
+  // GOTA DESLIZANTE SEMPRE DENTRO DO HEADER + CONTROLE DE LUZES E TOPO
   const floatingHeader = document.getElementById("floatingHeader");
-  const heroAura = document.getElementById("heroAura");
+  const topBrand = document.getElementById("topBrand");
+  const topLamp = document.getElementById("topLamp");
+  const heroSection = document.getElementById("inicio");
   const navLinksContainer = document.getElementById("navLinks");
   const navIndicator = document.getElementById("navIndicator");
   const navItems = Array.from(navLinksContainer.querySelectorAll("a[data-section]"));
@@ -1491,21 +1476,31 @@ footer {
   function triggerDropletMorph() {
     if (!navIndicator) return;
     navIndicator.classList.remove("is-morphing");
-    void navIndicator.offsetWidth; // Reinicia a animação de gota suavemente
+    void navIndicator.offsetWidth;
     navIndicator.classList.add("is-morphing");
   }
 
   function moveIndicator(activeLink, animateDroplet = true) {
-    if (!activeLink || !navIndicator) return;
+    if (!activeLink || !navIndicator || !navLinksContainer) return;
+
+    const maxWidth = navLinksContainer.clientWidth;
+    const rawLeft = activeLink.offsetLeft;
+    const rawWidth = activeLink.offsetWidth;
+
+    // Garante que a bolha nunca ultrapasse os limites internos de .nav-links
+    const clampedLeft = Math.max(0, Math.min(rawLeft, Math.max(0, maxWidth - rawWidth)));
+    const clampedWidth = Math.min(rawWidth, maxWidth - clampedLeft);
+
     if (animateDroplet) {
       triggerDropletMorph();
     }
-    navIndicator.style.width = `${activeLink.offsetWidth}px`;
-    navIndicator.style.transform = `translate3d(${activeLink.offsetLeft}px, 0, 0)`;
+
+    navIndicator.style.width = `${clampedWidth}px`;
+    navIndicator.style.transform = `translate3d(${clampedLeft}px, 0, 0)`;
   }
 
-  function setActiveSection(id, options = { animate: true, centerMobile: false }) {
-    if (!id || (id === activeSectionId && options.animate)) return;
+  function setActiveSection(id, options = { animate: true }) {
+    if (!id) return;
     const changed = id !== activeSectionId;
     activeSectionId = id;
     let activeLink = null;
@@ -1518,55 +1513,56 @@ footer {
 
     if (activeLink) {
       moveIndicator(activeLink, changed && options.animate);
-
-      // Centraliza apenas no mobile se a barra horizontal tiver scroll
-      if (options.centerMobile && navLinksContainer.scrollWidth > navLinksContainer.clientWidth) {
-        const targetScroll = activeLink.offsetLeft - (navLinksContainer.clientWidth / 2) + (activeLink.offsetWidth / 2);
-        navLinksContainer.scrollTo({ left: targetScroll, behavior: "smooth" });
-      }
     }
   }
 
-  // Clique direto sem travar nas seções intermediárias
   navItems.forEach(link => {
     link.addEventListener("click", () => {
       const targetId = link.dataset.section;
       isClickScrolling = true;
       clearTimeout(clickLockTimer);
 
-      setActiveSection(targetId, { animate: true, centerMobile: true });
+      setActiveSection(targetId, { animate: true });
 
       clickLockTimer = setTimeout(() => {
         isClickScrolling = false;
-      }, 950);
+        updateOnScroll();
+      }, 900);
     });
   });
 
-  // Atualiza luz da capa, brilho no fim da página e seção ativa no scroll
   let ticking = false;
 
   function updateOnScroll() {
     const scrollY = window.scrollY || window.pageYOffset;
     const winH = window.innerHeight;
     const docH = document.documentElement.scrollHeight;
+    const heroHeight = heroSection ? heroSection.offsetHeight : winH;
 
-    // 1. Luz do início desaparece gradualmente ao descer
-    if (heroAura) {
-      const fadeEnd = winH * 0.85;
-      const auraOpacity = Math.max(0, Math.min(1, 1 - (scrollY / fadeEnd)));
-      heroAura.style.opacity = auraOpacity.toFixed(3);
+    // 1. Topo ("OceanStudio" e "ADRIAN ARAÚJO · 2026") some com blur ao rolar a 1ª parte
+    if (topBrand) {
+      topBrand.classList.toggle("is-hidden", scrollY > heroHeight * 0.45);
     }
 
-    // 2. Luz acende no header quando chega ao fim da página
+    // 2. Luz do topo ("lâmpada") apaga gradualmente conforme rola a 1ª parte
+    if (topLamp) {
+      const fadeDistance = Math.max(240, heroHeight * 0.65);
+      const lampFactor = Math.max(0, Math.min(1, 1 - (scrollY / fadeDistance)));
+      const blurAmount = 85 + (1 - lampFactor) * 45;
+      topLamp.style.opacity = lampFactor.toFixed(3);
+      topLamp.style.filter = `blur(${blurAmount.toFixed(1)}px)`;
+    }
+
+    // 3. Luz no header ao chegar no fim da página
     const nearBottom = winH + scrollY >= docH - 90;
     if (floatingHeader) {
       floatingHeader.classList.toggle("at-bottom", nearBottom);
     }
 
-    // 3. Detecta seção atual apenas se não estiver em rolagem de clique
+    // 4. Detecta seção ativa fora do clique
     if (!isClickScrolling) {
       if (nearBottom && sections.length) {
-        setActiveSection(sections[sections.length - 1].id, { animate: true, centerMobile: true });
+        setActiveSection(sections[sections.length - 1].id, { animate: true });
       } else {
         const scrollPos = scrollY + winH * 0.42;
         let currentId = sections[0]?.id || "inicio";
@@ -1578,7 +1574,7 @@ footer {
         }
 
         if (currentId !== activeSectionId) {
-          setActiveSection(currentId, { animate: true, centerMobile: true });
+          setActiveSection(currentId, { animate: true });
         }
       }
     }
@@ -1593,14 +1589,17 @@ footer {
     }
   }, { passive: true });
 
-  // Posiciona pílula inicial sem animação de esticar
   function initIndicator() {
     const initialLink = navItems.find(l => l.dataset.section === activeSectionId);
     moveIndicator(initialLink, false);
+    updateOnScroll();
   }
 
   window.addEventListener("load", initIndicator);
-  window.addEventListener("resize", initIndicator);
+  window.addEventListener("resize", () => {
+    const currentLink = navItems.find(l => l.dataset.section === activeSectionId);
+    moveIndicator(currentLink, false);
+  });
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(initIndicator);
