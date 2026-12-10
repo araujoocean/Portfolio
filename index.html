@@ -21,12 +21,19 @@
   --line: rgba(7, 8, 9, 0.15);
   --soft: #eae8e1;
   --footer: #efeee9;
-  --pill-bg: rgba(14, 16, 20, 0.34);
-  --pill-text: rgba(255, 255, 255, 0.82);
+  --pill-bg: rgba(255, 255, 255, 0.58);
+  --pill-text: #070809;
+  --pill-hover-text: #070809;
   --pill-active-text: #ffffff;
-  --pill-border: rgba(255, 255, 255, 0.24);
-  --lamp-light: rgba(92, 146, 204, 0.44);
-  --lamp-core: rgba(19, 58, 99, 0.28);
+  --toggle-bg: rgba(7, 8, 9, 0.08);
+  --toggle-hover-bg: rgba(7, 8, 9, 0.15);
+  --toggle-color: #070809;
+  --btn-bg: rgba(255, 255, 255, 0.56);
+  --btn-hover-bg: rgba(255, 255, 255, 0.85);
+  --btn-hover-text: #070809;
+  --lamp-light: rgba(76, 138, 206, 0.62);
+  --lamp-core: rgba(19, 58, 99, 0.42);
+  --bottom-glow: rgba(19, 58, 99, 0.36);
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-liquid: cubic-bezier(0.32, 1.28, 0.48, 1);
 }
@@ -41,12 +48,19 @@ body.dark {
   --line: rgba(243, 242, 238, 0.14);
   --soft: #16191f;
   --footer: #08090b;
-  --pill-bg: rgba(24, 28, 36, 0.32);
-  --pill-text: rgba(243, 242, 238, 0.76);
+  --pill-bg: rgba(24, 28, 36, 0.34);
+  --pill-text: rgba(243, 242, 238, 0.78);
+  --pill-hover-text: #ffffff;
   --pill-active-text: #0b0c0e;
-  --pill-border: rgba(255, 255, 255, 0.18);
-  --lamp-light: rgba(138, 184, 230, 0.30);
-  --lamp-core: rgba(45, 92, 143, 0.34);
+  --toggle-bg: rgba(255, 255, 255, 0.14);
+  --toggle-hover-bg: rgba(255, 255, 255, 0.26);
+  --toggle-color: #ffffff;
+  --btn-bg: rgba(255, 255, 255, 0.06);
+  --btn-hover-bg: rgba(255, 255, 255, 0.14);
+  --btn-hover-text: #f3f2ee;
+  --lamp-light: rgba(138, 184, 230, 0.48);
+  --lamp-core: rgba(45, 92, 143, 0.46);
+  --bottom-glow: rgba(138, 184, 230, 0.42);
 }
 
 * {
@@ -66,7 +80,7 @@ body {
   color: var(--text);
   font-family: "DM Sans", sans-serif;
   transition: background .5s var(--ease-fluid), color .5s var(--ease-fluid);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -107,7 +121,28 @@ button {
   font-weight: 700;
 }
 
-/* TOP BRAND BAR (SOME COM BLUR AO ROLAR A 1ª PARTE) */
+/* BLUR VISÍVEL NA SEÇÃO QUE CHEGA E FOCANDO COM SUAVIDADE */
+.pre-blurred {
+  filter: blur(14px);
+  transition: none !important;
+  will-change: filter;
+}
+
+.pre-blurred.deep-jump {
+  filter: blur(18px);
+}
+
+.focus-settling {
+  filter: blur(0px);
+  transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter;
+}
+
+.focus-settling.deep-jump {
+  transition: filter 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* TOP BRAND BAR (SOME COM BLUR LENTO AO ROLAR A 1ª PARTE) */
 
 .top-brand {
   position: fixed;
@@ -123,13 +158,17 @@ button {
   opacity: 1;
   filter: blur(0px);
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.55s var(--ease-fluid), filter 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 1.25s var(--ease-fluid),
+    filter 1.45s var(--ease-fluid),
+    transform 1.45s var(--ease-fluid);
 }
 
 .top-brand.is-hidden {
   opacity: 0;
-  filter: blur(12px);
-  transform: translate3d(0, -10px, 0);
+  filter: blur(18px);
+  transform: translate3d(0, -14px, 0);
 }
 
 .top-brand a {
@@ -152,7 +191,7 @@ button {
   font-weight: 600;
 }
 
-/* FLOATING BOTTOM PILL HEADER */
+/* FLOATING BOTTOM PILL HEADER (SEM BORDA + LUZ NO FINAL) */
 
 .floating-header {
   position: fixed;
@@ -170,50 +209,41 @@ button {
   gap: 4px;
   padding: 6px;
   border-radius: 999px;
+  border: none;
   background: var(--pill-bg);
-  border: 1px solid var(--pill-border);
   backdrop-filter: blur(28px) saturate(185%);
   -webkit-backdrop-filter: blur(28px) saturate(185%);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transition: background .45s var(--ease-fluid), border-color .6s var(--ease-fluid), box-shadow .6s var(--ease-fluid), transform .5s var(--ease-fluid);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+  transition: background .45s var(--ease-fluid), box-shadow .75s var(--ease-fluid), transform .55s var(--ease-fluid);
 }
 
-/* LUZ NO HEADER QUANDO CHEGA AO FIM DA PÁGINA */
 .floating-header.at-bottom .pill-nav {
-  border-color: rgba(138, 184, 230, 0.75);
+  background: var(--pill-bg);
   box-shadow:
-    0 20px 48px rgba(19, 58, 99, 0.35),
-    0 0 32px rgba(138, 184, 230, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.5);
-  transform: translateY(-3px);
-}
-
-body.dark .floating-header.at-bottom .pill-nav {
-  border-color: rgba(138, 184, 230, 0.8);
-  box-shadow:
-    0 20px 52px rgba(0, 0, 0, 0.55),
-    0 0 38px rgba(138, 184, 230, 0.38),
-    inset 0 1px 1px rgba(255, 255, 255, 0.38);
+    0 18px 46px rgba(0, 0, 0, 0.22),
+    0 0 42px var(--bottom-glow),
+    0 -4px 24px var(--bottom-glow);
+  transform: translateY(-4px);
 }
 
 .theme-toggle {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  border: 0;
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  border: none;
+  background: var(--toggle-bg);
+  color: var(--toggle-color);
   display: grid;
   place-items: center;
   cursor: pointer;
   font-size: 14px;
   flex-shrink: 0;
   margin-right: 4px;
-  transition: background .3s var(--ease-fluid), transform .4s var(--ease-fluid);
+  transition: background .3s var(--ease-fluid), color .3s var(--ease-fluid), transform .4s var(--ease-fluid);
 }
 
 .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: var(--toggle-hover-bg);
   transform: rotate(22deg);
 }
 
@@ -239,13 +269,13 @@ body.dark .floating-header.at-bottom .pill-nav {
   transform-origin: center center;
   will-change: transform, width;
   transition:
-    transform 0.5s var(--ease-liquid),
-    width 0.5s var(--ease-liquid),
+    transform 0.44s var(--ease-liquid),
+    width 0.44s var(--ease-liquid),
     background 0.4s var(--ease-fluid);
 }
 
 .nav-indicator.is-morphing {
-  animation: dropletPulse 0.5s var(--ease-liquid);
+  animation: dropletPulse 0.44s var(--ease-liquid);
 }
 
 @keyframes dropletPulse {
@@ -282,7 +312,7 @@ body.dark .floating-header.at-bottom .pill-nav {
 }
 
 .nav-links a:hover {
-  color: #ffffff;
+  color: var(--pill-hover-text);
 }
 
 .nav-links a.active {
@@ -290,7 +320,7 @@ body.dark .floating-header.at-bottom .pill-nav {
   font-weight: 600;
 }
 
-/* HERO & LUZ ÚNICA NO TOPO (LÂMPADA QUE DESLIGA AO ROLAR) */
+/* HERO & LUZ FORTE NO TOPO DESCENDO MAIS */
 
 .hero {
   min-height: 100vh;
@@ -301,23 +331,23 @@ body.dark .floating-header.at-bottom .pill-nav {
   text-align: center;
   padding: 120px 30px 120px;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .top-lamp {
   position: absolute;
-  top: -140px;
+  top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(92vw, 960px);
-  height: 460px;
+  width: min(115vw, 1240px);
+  height: 760px;
   pointer-events: none;
   z-index: 0;
   opacity: 1;
-  filter: blur(85px);
+  filter: blur(95px);
   will-change: opacity, filter;
-  background: radial-gradient(ellipse 65% 55% at 50% 0%, var(--lamp-light) 0%, var(--lamp-core) 45%, transparent 75%);
-  transition: opacity 0.14s linear, filter 0.14s linear;
+  background: radial-gradient(ellipse 68% 68% at 50% 6%, var(--lamp-light) 0%, var(--lamp-core) 52%, transparent 82%);
+  transition: opacity 0.22s ease-out, filter 0.22s ease-out;
 }
 
 /* LUZES PONTUAIS EM SEÇÕES ESPECÍFICAS */
@@ -348,7 +378,7 @@ body.dark .floating-header.at-bottom .pill-nav {
 .section-glow.contact-glow {
   width: min(62vw, 720px);
   height: min(62vw, 720px);
-  bottom: -24%;
+  bottom: 0;
   left: 50%;
   margin-left: calc(min(62vw, 720px) / -2);
   background: radial-gradient(circle, var(--lamp-light) 0%, transparent 70%);
@@ -402,36 +432,72 @@ body.dark .floating-header.at-bottom .pill-nav {
 }
 
 .hero-bottom {
-  margin-top: 64px;
+  margin-top: 62px;
   display: flex;
   justify-content: center;
 }
 
+/* BOTÃO EXPLORAR ARQUIVO EM DESTAQUE + LUZ AO REDOR */
 .hero-button {
+  position: relative;
+  overflow: visible;
   display: inline-flex;
   align-items: center;
   gap: 24px;
+  padding: 15px 28px;
+  border-radius: 999px;
   color: var(--text);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 2.5px;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 11px;
-  transition: gap .55s var(--ease-fluid), color .35s var(--ease-fluid);
+  letter-spacing: 2.6px;
+  background: var(--btn-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 30px rgba(19, 58, 99, 0.14),
+    0 0 28px rgba(76, 138, 206, 0.24);
+  transition:
+    gap .55s var(--ease-fluid),
+    color .35s var(--ease-fluid),
+    background .4s var(--ease-fluid),
+    box-shadow .5s var(--ease-fluid),
+    transform .45s var(--ease-fluid);
+}
+
+body.dark .hero-button {
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.35),
+    0 0 32px rgba(138, 184, 230, 0.2);
 }
 
 .hero-button:hover {
-  gap: 40px;
-  color: var(--accent);
+  gap: 36px;
+  color: var(--btn-hover-text);
+  background: var(--btn-hover-bg);
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 38px rgba(19, 58, 99, 0.24),
+    0 0 46px rgba(76, 138, 206, 0.42);
+}
+
+body.dark .hero-button:hover {
+  box-shadow:
+    0 14px 40px rgba(138, 184, 230, 0.24),
+    0 0 50px rgba(138, 184, 230, 0.36);
 }
 
 .hero-button span {
-  font-size: 14px;
-  color: var(--accent);
+  position: relative;
+  z-index: 1;
   transition: transform .55s var(--ease-fluid);
 }
 
-.hero-button:hover span {
+.hero-button span:last-child {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.hero-button:hover span:last-child {
   transform: translate(3px, -3px);
 }
 
@@ -441,7 +507,7 @@ section.content-section {
   padding: 135px 0;
   border-top: 1px solid var(--line);
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .section-top {
@@ -777,13 +843,12 @@ body.dark .project-image.four {
   line-height: 1.85;
 }
 
-/* CONTACT */
+/* CONTACT (SEM LIMITE / SEM CORTE) */
 
 .contact {
-  padding: 155px 0;
+  padding: 155px 0 180px;
   border-top: 1px solid var(--line);
   position: relative;
-  overflow: hidden;
 }
 
 .contact-layout {
@@ -1086,7 +1151,7 @@ footer {
   }
 
   .contact {
-    padding: 95px 0;
+    padding: 95px 0 110px;
   }
 
   .contact-layout {
@@ -1113,13 +1178,13 @@ footer {
 
 <body>
 
-<!-- ASSINATURA NO TOPO (APENAS NO INÍCIO, SOME COM BLUR AO ROLAR A 1ª PARTE) -->
+<!-- ASSINATURA NO TOPO (APENAS NO INÍCIO, SOME COM BLUR LENTO AO ROLAR A 1ª PARTE) -->
 <div class="top-brand" id="topBrand">
   <a href="#inicio">Ocean<span>Studio</span>®</a>
   <span class="top-status">ADRIAN ARAÚJO · 2026</span>
 </div>
 
-<!-- HEADER FLUTUANTE INFERIOR EM CÁPSULA -->
+<!-- HEADER FLUTUANTE INFERIOR EM CÁPSULA (SEM BORDA) -->
 <header class="floating-header" id="floatingHeader">
   <nav class="pill-nav" aria-label="Navegação principal">
     <button class="theme-toggle" id="themeButton" aria-label="Alternar tema">☾</button>
@@ -1153,8 +1218,9 @@ footer {
       </p>
 
       <div class="hero-bottom">
-        <a href="#projetos" class="hero-button">
-          EXPLORAR ARQUIVO <span>↗</span>
+        <a href="#projetos" class="hero-button" id="heroButton">
+          <span>EXPLORAR ARQUIVO</span>
+          <span>↗</span>
         </a>
       </div>
     </div>
@@ -1457,7 +1523,7 @@ footer {
     setTheme(theme);
   });
 
-  // GOTA DESLIZANTE SEMPRE DENTRO DO HEADER + CONTROLE DE LUZES E TOPO
+  // GOTA DESLIZANTE + BLUR VISÍVEL NA SEÇÃO QUE CHEGA
   const floatingHeader = document.getElementById("floatingHeader");
   const topBrand = document.getElementById("topBrand");
   const topLamp = document.getElementById("topLamp");
@@ -1472,6 +1538,46 @@ footer {
   let activeSectionId = "inicio";
   let isClickScrolling = false;
   let clickLockTimer = null;
+  let focusSettleTimer = null;
+  let focusCleanupTimer = null;
+  let currentBlurredEl = null;
+
+  function resetSectionBlur() {
+    clearTimeout(focusSettleTimer);
+    clearTimeout(focusCleanupTimer);
+    if (currentBlurredEl) {
+      currentBlurredEl.classList.remove("pre-blurred", "focus-settling", "deep-jump");
+      currentBlurredEl = null;
+    }
+  }
+
+  function startPreBlurredJump(targetEl, stepsJump) {
+    resetSectionBlur();
+    if (!targetEl || stepsJump < 2) return;
+
+    const isDeep = stepsJump >= 3;
+    currentBlurredEl = targetEl;
+    targetEl.classList.add("pre-blurred");
+    if (isDeep) {
+      targetEl.classList.add("deep-jump");
+    }
+
+    const holdMs = isDeep ? 460 : 280;
+    const settleMs = isDeep ? 1150 : 850;
+
+    focusSettleTimer = setTimeout(() => {
+      if (!currentBlurredEl) return;
+      currentBlurredEl.classList.remove("pre-blurred");
+      currentBlurredEl.classList.add("focus-settling");
+
+      focusCleanupTimer = setTimeout(() => {
+        if (currentBlurredEl === targetEl) {
+          targetEl.classList.remove("focus-settling", "deep-jump");
+          currentBlurredEl = null;
+        }
+      }, settleMs + 80);
+    }, holdMs);
+  }
 
   function triggerDropletMorph() {
     if (!navIndicator) return;
@@ -1487,7 +1593,6 @@ footer {
     const rawLeft = activeLink.offsetLeft;
     const rawWidth = activeLink.offsetWidth;
 
-    // Garante que a bolha nunca ultrapasse os limites internos de .nav-links
     const clampedLeft = Math.max(0, Math.min(rawLeft, Math.max(0, maxWidth - rawWidth)));
     const clampedWidth = Math.min(rawWidth, maxWidth - clampedLeft);
 
@@ -1516,45 +1621,62 @@ footer {
     }
   }
 
-  navItems.forEach(link => {
+  navItems.forEach((link, targetIndex) => {
     link.addEventListener("click", () => {
       const targetId = link.dataset.section;
+      const targetEl = document.getElementById(targetId);
+      const currentIndex = Math.max(0, navItems.findIndex(item => item.dataset.section === activeSectionId));
+      const stepsJump = Math.abs(targetIndex - currentIndex);
+
       isClickScrolling = true;
       clearTimeout(clickLockTimer);
 
       setActiveSection(targetId, { animate: true });
+      startPreBlurredJump(targetEl, stepsJump);
 
       clickLockTimer = setTimeout(() => {
         isClickScrolling = false;
         updateOnScroll();
-      }, 900);
+      }, 950);
     });
   });
+
+  window.addEventListener("wheel", () => {
+    if (isClickScrolling) {
+      isClickScrolling = false;
+      clearTimeout(clickLockTimer);
+    }
+  }, { passive: true });
 
   let ticking = false;
 
   function updateOnScroll() {
     const scrollY = window.scrollY || window.pageYOffset;
     const winH = window.innerHeight;
-    const docH = document.documentElement.scrollHeight;
+    const docH = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
     const heroHeight = heroSection ? heroSection.offsetHeight : winH;
 
-    // 1. Topo ("OceanStudio" e "ADRIAN ARAÚJO · 2026") some com blur ao rolar a 1ª parte
+    // 1. Topo ("OceanStudio" e "ADRIAN ARAÚJO · 2026") some com blur lento ao rolar a 1ª parte
     if (topBrand) {
-      topBrand.classList.toggle("is-hidden", scrollY > heroHeight * 0.45);
+      topBrand.classList.toggle("is-hidden", scrollY > heroHeight * 0.35);
     }
 
-    // 2. Luz do topo ("lâmpada") apaga gradualmente conforme rola a 1ª parte
+    // 2. Luz forte do topo desce e apaga suavemente conforme a 1ª parte é rolada
     if (topLamp) {
-      const fadeDistance = Math.max(240, heroHeight * 0.65);
+      const fadeDistance = Math.max(360, heroHeight * 0.88);
       const lampFactor = Math.max(0, Math.min(1, 1 - (scrollY / fadeDistance)));
-      const blurAmount = 85 + (1 - lampFactor) * 45;
+      const blurAmount = 95 + (1 - lampFactor) * 55;
+      const dropY = scrollY * 0.22;
       topLamp.style.opacity = lampFactor.toFixed(3);
       topLamp.style.filter = `blur(${blurAmount.toFixed(1)}px)`;
+      topLamp.style.transform = `translate3d(-50%, ${dropY.toFixed(1)}px, 0)`;
     }
 
     // 3. Luz no header ao chegar no fim da página
-    const nearBottom = winH + scrollY >= docH - 90;
+    const nearBottom = winH + scrollY >= docH - 110;
     if (floatingHeader) {
       floatingHeader.classList.toggle("at-bottom", nearBottom);
     }
@@ -1615,7 +1737,7 @@ footer {
         entry.target.classList.toggle("active-glow", entry.isIntersecting);
       });
     }, {
-      threshold: 0.15
+      threshold: 0.1
     });
 
     sectionGlows.forEach(glow => glowObserver.observe(glow));
