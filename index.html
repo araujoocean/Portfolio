@@ -106,19 +106,14 @@ button {
 }
 
 .eyebrow {
-  color: var(--muted);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 3px;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-}
-
-.eyebrow span {
-  color: var(--accent);
-  font-weight: 700;
+  gap: 10px;
 }
 
 /* BLUR VISÍVEL NA SEÇÃO QUE CHEGA E FOCANDO COM SUAVIDADE */
@@ -191,7 +186,7 @@ button {
   font-weight: 600;
 }
 
-/* FLOATING BOTTOM PILL HEADER (SEM BORDA + LUZ NO FINAL) */
+/* FLOATING BOTTOM PILL HEADER */
 
 .floating-header {
   position: fixed;
@@ -251,12 +246,11 @@ button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   overflow: hidden;
   border-radius: 999px;
 }
 
-/* GOTA DESLIZANTE SEMPRE CONTIDA DENTRO DA BARRA */
 .nav-indicator {
   position: absolute;
   top: 0;
@@ -300,7 +294,7 @@ button {
 .nav-links a {
   position: relative;
   z-index: 2;
-  padding: 8px 15px;
+  padding: 8px 18px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
@@ -320,7 +314,7 @@ button {
   font-weight: 600;
 }
 
-/* HERO & LUZ FORTE NO TOPO DESCENDO MAIS */
+/* INÍCIO */
 
 .hero {
   min-height: 100vh;
@@ -350,7 +344,6 @@ button {
   transition: opacity 0.22s ease-out, filter 0.22s ease-out;
 }
 
-/* LUZES PONTUAIS EM SEÇÕES ESPECÍFICAS */
 .section-glow {
   position: absolute;
   border-radius: 50%;
@@ -367,7 +360,7 @@ button {
   transform: scale(1);
 }
 
-.section-glow.projects-glow {
+.section-glow.services-glow {
   width: min(56vw, 640px);
   height: min(56vw, 640px);
   top: 18%;
@@ -404,7 +397,7 @@ button {
 .hero h1 {
   font-family: "Cormorant Garamond", serif;
   font-weight: 400;
-  font-size: clamp(78px, 14.5vw, 210px);
+  font-size: clamp(72px, 13.8vw, 196px);
   letter-spacing: -.045em;
   line-height: .88;
   white-space: nowrap;
@@ -414,14 +407,20 @@ button {
 .hero h1 span {
   font-weight: 400;
   color: var(--accent);
-  padding-right: 0.04em;
+}
+
+.hero h1 sup {
+  font-size: 0.34em;
+  vertical-align: super;
+  margin-left: 0.04em;
+  color: var(--accent);
 }
 
 .hero-description {
-  font-size: clamp(13px, 1.35vw, 15px);
-  line-height: 1.95;
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.75;
   color: var(--muted);
-  max-width: 440px;
+  max-width: 520px;
   margin: 36px auto 0;
   font-weight: 400;
 }
@@ -437,7 +436,6 @@ button {
   justify-content: center;
 }
 
-/* BOTÃO EXPLORAR ARQUIVO EM DESTAQUE + LUZ AO REDOR */
 .hero-button {
   position: relative;
   overflow: visible;
@@ -535,55 +533,55 @@ section.content-section {
 }
 
 .section-description {
-  max-width: 310px;
+  max-width: 340px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.9;
 }
 
-/* ABOUT */
+/* SOBRE */
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 110px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 100px;
   align-items: start;
 }
 
-.about-statement {
+.about-lead {
   font-family: "DM Sans", sans-serif;
-  font-size: clamp(28px, 3.6vw, 46px);
-  line-height: 1.2;
+  font-size: clamp(26px, 3.3vw, 44px);
+  line-height: 1.22;
   font-weight: 400;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.4px;
   color: var(--text);
 }
 
-.about-statement em {
+.about-lead em {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.15em;
+  font-size: 1.14em;
   color: var(--accent);
 }
 
 .about-text {
-  padding-top: 14px;
+  padding-top: 8px;
 }
 
 .about-text p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .signature {
-  margin-top: 42px;
+  margin-top: 38px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
   color: var(--text);
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .signature small {
@@ -591,262 +589,142 @@ section.content-section {
   margin-top: 8px;
   font-family: "DM Sans", sans-serif;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
 }
 
-/* SERVICES */
+/* SERVIÇOS */
 
 .services {
   border-top: 1px solid var(--line);
 }
 
 .service {
+  position: relative;
   display: grid;
-  grid-template-columns: 64px 1fr 1fr 24px;
-  gap: 25px;
+  grid-template-columns: 1fr 1.15fr 28px;
+  gap: 32px;
   align-items: center;
-  padding: 34px 10px;
+  padding: 36px 14px;
   border-bottom: 1px solid var(--line);
-  transition: padding .5s var(--ease-fluid), background .45s var(--ease-fluid);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  will-change: transform, opacity, background;
+  transition:
+    opacity .85s var(--ease-fluid),
+    transform .85s var(--ease-fluid),
+    padding .48s var(--ease-fluid),
+    background .45s var(--ease-fluid),
+    box-shadow .5s var(--ease-fluid);
 }
 
-.service:hover {
-  padding-left: 26px;
+.service.service-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.service::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform .48s var(--ease-fluid);
+}
+
+.service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(76, 138, 206, 0.08), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .48s var(--ease-fluid);
+}
+
+.service:hover,
+.service:focus-within {
+  padding-left: 30px;
   padding-right: 26px;
   background: var(--surface);
+  box-shadow: 0 12px 32px rgba(19, 58, 99, 0.06);
 }
 
-.service-number {
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
+body.dark .service:hover,
+body.dark .service:focus-within {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+}
+
+.service:hover::before,
+.service:focus-within::before {
+  transform: scaleY(1);
+}
+
+.service:hover::after,
+.service:focus-within::after {
+  opacity: 1;
 }
 
 .service h3 {
+  position: relative;
+  z-index: 1;
   font-family: "DM Sans", sans-serif;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.6px;
   color: var(--text);
+  transition: transform .45s var(--ease-fluid), color .35s var(--ease-fluid);
+}
+
+.service:hover h3,
+.service:focus-within h3 {
+  transform: translateX(4px);
+  color: var(--accent);
 }
 
 .service p {
+  position: relative;
+  z-index: 1;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.85;
-  max-width: 380px;
+  max-width: 440px;
+  transition: transform .48s var(--ease-fluid), color .35s var(--ease-fluid);
+}
+
+.service:hover p,
+.service:focus-within p {
+  transform: translateX(2px);
+  color: var(--text);
 }
 
 .service-arrow {
+  position: relative;
+  z-index: 1;
   color: var(--accent);
   font-size: 16px;
-  transition: transform .5s var(--ease-fluid);
-}
-
-.service:hover .service-arrow {
-  transform: translate(4px, -4px);
-}
-
-/* PROJECTS */
-
-.projects {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 75px 42px;
-}
-
-.project:nth-child(even) {
-  margin-top: 85px;
-}
-
-.project-image {
-  height: 410px;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  position: relative;
-  overflow: hidden;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background .5s var(--ease-fluid);
+  transition: transform .48s var(--ease-liquid);
 }
 
-.project-preview {
-  width: 76%;
-  height: 74%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  will-change: transform;
-  transition: transform 1.2s var(--ease-fluid), box-shadow 1.2s var(--ease-fluid);
+.service:hover .service-arrow,
+.service:focus-within .service-arrow {
+  transform: translate(5px, -5px) scale(1.15);
 }
 
-.project:hover .project-preview {
-  transform: scale(1.032) translateY(-3px);
-  box-shadow: 0 22px 48px rgba(7, 8, 9, 0.08);
-}
-
-.preview-label {
-  color: var(--accent);
-  font-size: 8px;
-  letter-spacing: 2.5px;
-  margin-bottom: 24px;
-  font-weight: 700;
-}
-
-.preview-title {
-  font-family: "DM Sans", sans-serif;
-  font-size: clamp(20px, 2.6vw, 32px);
-  color: var(--text);
-  line-height: 1.15;
-  letter-spacing: -1px;
-  font-weight: 400;
-}
-
-.preview-title em {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.15em;
-  color: var(--accent);
-}
-
-.preview-line {
-  height: 1px;
-  width: 55%;
-  background: var(--line);
-  margin-top: 26px;
-}
-
-.preview-link {
-  margin-top: 22px;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.project-image.two {
-  background: #e6e2da;
-}
-
-.project-image.two .project-preview {
-  background: #121315;
-  border-color: rgba(255,255,255,0.12);
-}
-
-.project-image.two .preview-label {
-  color: #8ab8e6;
-}
-
-.project-image.two .preview-title {
-  color: #f3f1ec;
-}
-
-.project-image.two .preview-title em {
-  color: #8ab8e6;
-}
-
-.project-image.two .preview-link {
-  color: #f3f1ec;
-}
-
-.project-image.three {
-  background: #dfe4e8;
-}
-
-.project-image.four {
-  background: #e7e6e1;
-}
-
-body.dark .project-image.two {
-  background: #1c1b18;
-}
-
-body.dark .project-image.three {
-  background: #171d24;
-}
-
-body.dark .project-image.four {
-  background: #191a1d;
-}
-
-.project-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 15px;
-  padding-top: 20px;
-}
-
-.project-meta h3 {
-  font-family: "DM Sans", sans-serif;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-.project-meta p {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  margin-top: 6px;
-}
-
-.project-category {
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  padding-top: 7px;
-}
-
-/* PROCESS */
-
-.process-list {
-  border-top: 1px solid var(--line);
-}
-
-.process {
-  display: grid;
-  grid-template-columns: 70px 1fr 1fr;
-  align-items: center;
-  gap: 25px;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.process-number {
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.process h3 {
-  font-family: "DM Sans", sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-.process p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-/* CONTACT (SEM LIMITE / SEM CORTE) */
+/* CONTATO */
 
 .contact {
-  padding: 155px 0 180px;
+  padding: 155px 0 175px;
   border-top: 1px solid var(--line);
   position: relative;
 }
@@ -855,16 +733,16 @@ body.dark .project-image.four {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 50px;
+  gap: 60px;
   position: relative;
   z-index: 1;
 }
 
 .contact h2 {
   font-family: "DM Sans", sans-serif;
-  font-size: clamp(44px, 7vw, 88px);
+  font-size: clamp(44px, 6.8vw, 86px);
   line-height: 0.98;
-  letter-spacing: -4px;
+  letter-spacing: -3.6px;
   font-weight: 400;
   margin-top: 18px;
   color: var(--text);
@@ -877,12 +755,12 @@ body.dark .project-image.four {
 }
 
 .contact-info {
-  max-width: 280px;
+  max-width: 340px;
 }
 
 .contact-info p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.9;
   margin-bottom: 28px;
 }
@@ -896,7 +774,7 @@ body.dark .project-image.four {
   border: 1px solid var(--accent);
   border-radius: 0;
   padding: 18px 26px;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 2.2px;
   transition: background .4s var(--ease-fluid), color .4s var(--ease-fluid), gap .45s var(--ease-fluid);
@@ -910,6 +788,38 @@ body.dark .contact-button {
   background: transparent;
   color: var(--accent);
   gap: 36px;
+}
+
+.contact-channels {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-channel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  transition: color .3s var(--ease-fluid), transform .35s var(--ease-fluid);
+}
+
+.contact-channel strong {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.contact-channel:hover {
+  color: var(--text);
+  transform: translateX(4px);
 }
 
 /* FOOTER */
@@ -985,7 +895,8 @@ footer {
     animation: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .service {
     opacity: 1;
     transform: none;
   }
@@ -996,10 +907,6 @@ footer {
 @media(max-width: 860px) {
   .about-grid {
     gap: 50px;
-  }
-
-  .project-image {
-    height: 320px;
   }
 }
 
@@ -1030,17 +937,17 @@ footer {
 
   .pill-nav {
     width: 100%;
-    max-width: 420px;
+    max-width: 390px;
     justify-content: space-between;
-    padding: 4px;
+    padding: 5px;
     gap: 0;
   }
 
   .theme-toggle {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     font-size: 12px;
-    margin-right: 2px;
+    margin-right: 4px;
   }
 
   .nav-links {
@@ -1050,8 +957,8 @@ footer {
   }
 
   .nav-links a {
-    padding: 7px 6px;
-    font-size: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
     letter-spacing: -0.1px;
     text-align: center;
   }
@@ -1061,7 +968,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(54px, 13.5vw, 90px);
+    font-size: clamp(50px, 12.6vw, 88px);
     letter-spacing: -.04em;
   }
 
@@ -1072,7 +979,7 @@ footer {
 
   .hero-description {
     max-width: 340px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   section.content-section {
@@ -1096,14 +1003,15 @@ footer {
   }
 
   .service {
-    grid-template-columns: 34px 1fr 20px;
+    grid-template-columns: 1fr 22px;
     gap: 12px;
-    padding: 26px 4px;
+    padding: 26px 8px;
   }
 
-  .service:hover {
-    padding-left: 8px;
-    padding-right: 8px;
+  .service:hover,
+  .service:focus-within {
+    padding-left: 14px;
+    padding-right: 12px;
   }
 
   .service h3 {
@@ -1111,43 +1019,13 @@ footer {
   }
 
   .service p {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 2;
   }
 
   .service-arrow {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .project:nth-child(even) {
-    margin-top: 0;
-  }
-
-  .project-image {
-    height: 290px;
-  }
-
-  .project-meta {
-    flex-direction: column;
-  }
-
-  .process {
-    grid-template-columns: 40px 1fr;
-    gap: 12px;
-  }
-
-  .process p {
     grid-column: 2;
-  }
-
-  .process h3 {
-    font-size: 18px;
+    grid-row: 1;
   }
 
   .contact {
@@ -1184,7 +1062,7 @@ footer {
   <span class="top-status">ADRIAN ARAÚJO · 2026</span>
 </div>
 
-<!-- HEADER FLUTUANTE INFERIOR EM CÁPSULA (SEM BORDA) -->
+<!-- HEADER FLUTUANTE INFERIOR EM CÁPSULA -->
 <header class="floating-header" id="floatingHeader">
   <nav class="pill-nav" aria-label="Navegação principal">
     <button class="theme-toggle" id="themeButton" aria-label="Alternar tema">☾</button>
@@ -1194,8 +1072,6 @@ footer {
       <a href="#inicio" data-section="inicio" class="active">Início</a>
       <a href="#sobre" data-section="sobre">Sobre</a>
       <a href="#servicos" data-section="servicos">Serviços</a>
-      <a href="#projetos" data-section="projetos">Arquivo</a>
-      <a href="#processo" data-section="processo">Processo</a>
       <a href="#contato" data-section="contato">Contato</a>
     </div>
   </nav>
@@ -1203,23 +1079,22 @@ footer {
 
 <main>
 
-  <!-- CAPA -->
+  <!-- INÍCIO -->
   <section class="hero" id="inicio">
     <div class="top-lamp" id="topLamp" aria-hidden="true"></div>
 
     <div class="hero-content reveal">
-      <p class="hero-overline">DIREÇÃO CRIATIVA · TECNOLOGIA · EXPERIÊNCIA DIGITAL</p>
+      <p class="hero-overline">ESTÚDIO DIGITAL</p>
 
-      <h1>Ocean<span>Studio</span></h1>
+      <h1>Ocean<span>Studio</span><sup>®</sup></h1>
 
       <p class="hero-description">
-        Projetamos experiências digitais onde rigor estético
-        e precisão técnica transformam <strong>ideias em referência.</strong>
+        Sua marca merece uma <strong>presença extraordinária.</strong>
       </p>
 
       <div class="hero-bottom">
-        <a href="#projetos" class="hero-button" id="heroButton">
-          <span>EXPLORAR ARQUIVO</span>
+        <a href="#servicos" class="hero-button">
+          <span>CONHECER NOSSO TRABALHO</span>
           <span>↗</span>
         </a>
       </div>
@@ -1231,33 +1106,21 @@ footer {
     <div class="container">
       <div class="section-top reveal">
         <div>
-          <p class="eyebrow"><span>01</span> / O ESTÚDIO</p>
-          <h2 class="section-title">Uma visão.<br><em>Uma assinatura.</em></h2>
+          <p class="eyebrow">SOBRE</p>
+          <h2 class="section-title">Prazer, sou<br><em>Adrian Araújo.</em></h2>
         </div>
-        <p class="section-description">
-          O OceanStudio une pensamento editorial e engenharia web
-          para construir presenças digitais atemporais.
-        </p>
       </div>
 
       <div class="about-grid">
-        <h3 class="about-statement reveal">
-          Não se trata apenas de estar online.
-          Trata-se de <em>como a sua marca permanece na memória.</em>
-        </h3>
+        <p class="about-lead reveal">
+          Sou designer e desenvolvedor web, apaixonado por transformar <em>ideias em experiências digitais.</em>
+        </p>
 
         <div class="about-text reveal">
           <p>
-            Sou Adrian Araújo, desenvolvedor web e fundador do OceanStudio.
-            Acredito que cada marca carrega uma linguagem própria — e que a
-            arquitetura digital deve traduzir essa essência com silêncio,
-            proporção e clareza.
+            À frente do OceanStudio, uno criatividade, tecnologia e atenção aos detalhes para criar projetos que destacam marcas e negócios.
           </p>
-          <p>
-            Meu trabalho combina direção de arte contemporânea, tipografia
-            expressiva e código limpo para criar interfaces que sejam
-            visualmente marcantes e fluidas em qualquer tela.
-          </p>
+
           <div class="signature">
             Adrian Araújo
             <small>Fundador · OceanStudio</small>
@@ -1269,181 +1132,36 @@ footer {
 
   <!-- SERVIÇOS -->
   <section class="content-section" id="servicos">
+    <div class="section-glow services-glow" aria-hidden="true"></div>
+
     <div class="container">
       <div class="section-top reveal">
         <div>
-          <p class="eyebrow"><span>02</span> / DISCIPLINAS</p>
-          <h2 class="section-title">O que podemos<br><em>construir.</em></h2>
+          <p class="eyebrow">SERVIÇOS</p>
+          <h2 class="section-title">Mais do que criar sites.<br>Criamos <em>oportunidades.</em></h2>
         </div>
         <p class="section-description">
-          Soluções digitais sob medida para posicionar marcas,
-          lançar produtos e elevar experiências.
+          Desenvolvemos soluções digitais pensadas para fortalecer sua marca, melhorar a experiência dos seus clientes e impulsionar seu negócio.
         </p>
       </div>
 
       <div class="services">
-        <article class="service reveal">
-          <span class="service-number">01</span>
+        <article class="service">
           <h3>Sites institucionais</h3>
-          <p>Presença digital autoral para apresentar sua marca, seus valores e seu posicionamento.</p>
+          <p>Apresente sua empresa com profissionalismo e transmita mais confiança aos seus clientes.</p>
           <span class="service-arrow">↗</span>
         </article>
 
-        <article class="service reveal">
-          <span class="service-number">02</span>
-          <h3>Landing pages</h3>
-          <p>Páginas editoriais de alta precisão para lançamentos, coleções e serviços exclusivos.</p>
+        <article class="service">
+          <h3>Landing Pages</h3>
+          <p>Transforme visitantes em oportunidades com páginas estratégicas e focadas em conversão.</p>
           <span class="service-arrow">↗</span>
         </article>
 
-        <article class="service reveal">
-          <span class="service-number">03</span>
+        <article class="service">
           <h3>Lojas virtuais</h3>
-          <p>Experiências de e-commerce minimalistas, intuitivas e orientadas à estética do produto.</p>
+          <p>Venda pela internet com praticidade, organização e uma experiência de compra profissional.</p>
           <span class="service-arrow">↗</span>
-        </article>
-
-        <article class="service reveal">
-          <span class="service-number">04</span>
-          <h3>Experiências digitais</h3>
-          <p>Interfaces interativas e sistemas visuais desenvolvidos sob medida para projetos singulares.</p>
-          <span class="service-arrow">↗</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJETOS -->
-  <section class="content-section" id="projetos">
-    <div class="section-glow projects-glow" aria-hidden="true"></div>
-
-    <div class="container">
-      <div class="section-top reveal">
-        <div>
-          <p class="eyebrow"><span>03</span> / ARQUIVO SELECIONADO</p>
-          <h2 class="section-title">Feito para ser<br><em>lembrado.</em></h2>
-        </div>
-        <p class="section-description">
-          Estudos de direção criativa e arquitetura de interface
-          explorando diferentes linguagens visuais.
-        </p>
-      </div>
-
-      <div class="projects">
-
-        <article class="project reveal">
-          <div class="project-image">
-            <div class="project-preview">
-              <span class="preview-label">ESTUDO 01 · OCEAN BUSINESS</span>
-              <h3 class="preview-title">Sua empresa.<br><em>Uma nova presença.</em></h3>
-              <div class="preview-line"></div>
-              <span class="preview-link">EXPLORAR CONCEITO ↗</span>
-            </div>
-          </div>
-          <div class="project-meta">
-            <div>
-              <h3>Ocean Business</h3>
-              <p>Arquitetura corporativa</p>
-            </div>
-            <span class="project-category">INSTITUCIONAL</span>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project-image two">
-            <div class="project-preview">
-              <span class="preview-label">ESTUDO 02 · ATELIER</span>
-              <h3 class="preview-title">A beleza reside<br><em>nos detalhes.</em></h3>
-              <div class="preview-line"></div>
-              <span class="preview-link">VER EDIÇÃO ↗</span>
-            </div>
-          </div>
-          <div class="project-meta">
-            <div>
-              <h3>Atelier Digital</h3>
-              <p>Direção editorial & luxo</p>
-            </div>
-            <span class="project-category">LANDING PAGE</span>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project-image three">
-            <div class="project-preview">
-              <span class="preview-label">ESTUDO 03 · FORM & FUNCTION</span>
-              <h3 class="preview-title">Design que<br><em>move ideias.</em></h3>
-              <div class="preview-line"></div>
-              <span class="preview-link">VER COLEÇÃO ↗</span>
-            </div>
-          </div>
-          <div class="project-meta">
-            <div>
-              <h3>Commerce Experience</h3>
-              <p>Curadoria de loja virtual</p>
-            </div>
-            <span class="project-category">E-COMMERCE</span>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project-image four">
-            <div class="project-preview">
-              <span class="preview-label">ESTUDO 04 · PLATFORM</span>
-              <h3 class="preview-title">Uma interface<br><em>mais silenciosa.</em></h3>
-              <div class="preview-line"></div>
-              <span class="preview-link">CONHECER ↗</span>
-            </div>
-          </div>
-          <div class="project-meta">
-            <div>
-              <h3>Digital Platform</h3>
-              <p>Sistema de design & produto</p>
-            </div>
-            <span class="project-category">INTERFACE</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESSO -->
-  <section class="content-section" id="processo">
-    <div class="container">
-      <div class="section-top reveal">
-        <div>
-          <p class="eyebrow"><span>04</span> / MÉTODO</p>
-          <h2 class="section-title">Cada detalhe<br><em>tem um propósito.</em></h2>
-        </div>
-        <p class="section-description">
-          Um fluxo de trabalho linear e transparente,
-          da concepção estética à publicação final.
-        </p>
-      </div>
-
-      <div class="process-list">
-        <article class="process reveal">
-          <span class="process-number">01</span>
-          <h3>Imersão</h3>
-          <p>Diagnóstico profundo da marca, objetivos de negócio e posicionamento de mercado.</p>
-        </article>
-
-        <article class="process reveal">
-          <span class="process-number">02</span>
-          <h3>Direção criativa</h3>
-          <p>Definição de grid, tipografia, ritmo visual e arquitetura da experiência.</p>
-        </article>
-
-        <article class="process reveal">
-          <span class="process-number">03</span>
-          <h3>Desenvolvimento</h3>
-          <p>Implementação artesanal com foco em fluidez, responsividade e performance.</p>
-        </article>
-
-        <article class="process reveal">
-          <span class="process-number">04</span>
-          <h3>Lançamento</h3>
-          <p>Refinamento milimétrico, testes em dispositivos e entrega pronta para o ar.</p>
         </article>
       </div>
     </div>
@@ -1455,21 +1173,29 @@ footer {
 
     <div class="container contact-layout">
       <div class="reveal">
-        <p class="eyebrow"><span>05</span> / COMISSÕES & PROJETOS</p>
-        <h2>Vamos criar<br>algo <em>único?</em></h2>
+        <p class="eyebrow">CONTATO</p>
+        <h2>Sua próxima ideia<br>começa <em>aqui.</em></h2>
       </div>
 
       <div class="contact-info reveal">
         <p>
-          Toda presença marcante começa com uma conversa.
-          Compartilhe a visão do seu projeto e vamos construir
-          algo à altura da sua marca.
+          Vamos transformar seu projeto em uma experiência digital extraordinária.
         </p>
 
-        <!-- TROQUE PELO SEU E-MAIL -->
-        <a class="contact-button" href="mailto:SEUEMAIL@EXEMPLO.COM">
-          INICIAR CONVERSA <span>↗</span>
+        <a class="contact-button" href="https://wa.me/5564999560610" target="_blank" rel="noopener noreferrer">
+          INICIAR UM PROJETO <span>↗</span>
         </a>
+
+        <div class="contact-channels">
+          <a class="contact-channel" href="https://wa.me/5564999560610" target="_blank" rel="noopener noreferrer">
+            <strong>WhatsApp</strong>
+            <span>(64) 99956-0610 ↗</span>
+          </a>
+          <a class="contact-channel" href="https://instagram.com/oceanstudio_ofc" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram</strong>
+            <span>@oceanstudio_ofc ↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1481,12 +1207,13 @@ footer {
     <a href="#inicio" class="footer-logo">Ocean<span>Studio</span>®</a>
 
     <p class="footer-copy">
-      © <span id="year"></span> Adrian Araújo. Todos os direitos reservados.
+      © <span id="year"></span> Adrian Araújo · OceanStudio®. Todos os direitos reservados.
     </p>
 
     <div class="footer-links">
       <a href="#sobre">SOBRE</a>
-      <a href="#projetos">ARQUIVO</a>
+      <a href="#servicos">SERVIÇOS</a>
+      <a href="#contato">CONTATO</a>
       <a href="#inicio">TOPO ↑</a>
     </div>
   </div>
@@ -1659,7 +1386,7 @@ footer {
     );
     const heroHeight = heroSection ? heroSection.offsetHeight : winH;
 
-    // 1. Topo ("OceanStudio" e "ADRIAN ARAÚJO · 2026") some com blur lento ao rolar a 1ª parte
+    // 1. Topo some com blur lento ao rolar a 1ª parte
     if (topBrand) {
       topBrand.classList.toggle("is-hidden", scrollY > heroHeight * 0.35);
     }
@@ -1741,6 +1468,30 @@ footer {
     });
 
     sectionGlows.forEach(glow => glowObserver.observe(glow));
+  }
+
+  // ANIMAÇÃO ESCALONADA DOS ITENS DE SERVIÇOS
+  const serviceItems = document.querySelectorAll(".service");
+  if ("IntersectionObserver" in window && serviceItems.length) {
+    const serviceObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = Array.from(serviceItems).indexOf(entry.target);
+          entry.target.style.transitionDelay = `${idx * 110}ms`;
+          entry.target.classList.add("service-in");
+          setTimeout(() => {
+            entry.target.style.transitionDelay = "0ms";
+          }, idx * 110 + 900);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    serviceItems.forEach(item => serviceObserver.observe(item));
+  } else {
+    serviceItems.forEach(item => item.classList.add("service-in"));
   }
 
   // ANIMAÇÃO SUAVE DE ENTRADA DOS ELEMENTOS
