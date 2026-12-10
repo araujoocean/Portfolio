@@ -20,9 +20,15 @@
   --accent: #133a63;
   --line: rgba(7, 8, 9, 0.15);
   --soft: #eae8e1;
-  --glass: rgba(247, 246, 242, 0.38);
   --footer: #efeee9;
+  --pill-bg: rgba(14, 16, 20, 0.56);
+  --pill-text: rgba(255, 255, 255, 0.78);
+  --pill-active-text: #ffffff;
+  --pill-border: rgba(255, 255, 255, 0.22);
+  --aura-1: rgba(19, 58, 99, 0.26);
+  --aura-2: rgba(92, 146, 204, 0.32);
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid: cubic-bezier(0.32, 1.28, 0.48, 1);
 }
 
 body.dark {
@@ -34,8 +40,13 @@ body.dark {
   --accent: #8ab8e6;
   --line: rgba(243, 242, 238, 0.14);
   --soft: #16191f;
-  --glass: rgba(11, 12, 14, 0.38);
   --footer: #08090b;
+  --pill-bg: rgba(24, 28, 36, 0.52);
+  --pill-text: rgba(243, 242, 238, 0.72);
+  --pill-active-text: #0b0c0e;
+  --pill-border: rgba(255, 255, 255, 0.16);
+  --aura-1: rgba(138, 184, 230, 0.22);
+  --aura-2: rgba(45, 92, 143, 0.30);
 }
 
 * {
@@ -47,14 +58,13 @@ body.dark {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 40px;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: "DM Sans", sans-serif;
-  font-style: normal;
   transition: background .5s var(--ease-fluid), color .5s var(--ease-fluid);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -77,6 +87,8 @@ button {
 .container {
   width: min(1260px, calc(100% - 100px));
   margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -95,147 +107,179 @@ button {
   font-weight: 700;
 }
 
-/* HEADER & PROGRESS BAR */
+/* TOP BRAND BAR */
 
-header {
-  height: 74px;
-  width: 100%;
+.top-brand {
   position: fixed;
-  top: 0;
+  top: 26px;
   left: 0;
-  z-index: 1000;
-  background: var(--glass);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  transform: translateZ(0);
-  will-change: backdrop-filter;
-  border-bottom: 1px solid var(--line);
-  transition: background .5s var(--ease-fluid), border-color .5s var(--ease-fluid);
-}
-
-.scroll-progress {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  height: 1.5px;
-  width: 0%;
-  background: var(--accent);
-  z-index: 1001;
-  transition: width 0.12s ease-out;
-}
-
-.nav {
-  width: min(1400px, calc(100% - 100px));
-  height: 100%;
-  margin: auto;
+  width: 100%;
+  padding: 0 50px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  z-index: 900;
+  pointer-events: none;
 }
 
-.logo-small {
+.top-brand a {
+  pointer-events: auto;
   font-family: "Cormorant Garamond", serif;
-  font-size: 23px;
+  font-size: 22px;
   letter-spacing: -.3px;
   font-weight: 500;
   color: var(--text);
 }
 
-.logo-small span {
-  font-style: normal;
-  font-weight: 500;
+.top-brand a span {
   color: var(--accent);
 }
 
+.top-status {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* FLOATING BOTTOM PILL HEADER */
+
+.floating-header {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: calc(100vw - 24px);
+}
+
+.pill-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background .45s var(--ease-fluid), border-color .6s var(--ease-fluid), box-shadow .6s var(--ease-fluid), transform .5s var(--ease-fluid);
+}
+
+/* LUZ NO HEADER QUANDO CHEGA AO FIM DA PÁGINA */
+.floating-header.at-bottom .pill-nav {
+  border-color: rgba(138, 184, 230, 0.68);
+  box-shadow:
+    0 20px 48px rgba(19, 58, 99, 0.35),
+    0 0 28px rgba(138, 184, 230, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transform: translateY(-3px);
+}
+
+body.dark .floating-header.at-bottom .pill-nav {
+  border-color: rgba(138, 184, 230, 0.75);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(138, 184, 230, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  transition: background .3s var(--ease-fluid), transform .4s var(--ease-fluid);
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: rotate(22deg);
+}
+
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 2px;
+}
+
+/* GOTA DESLIZANTE (LIQUID PILL) */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, width;
+  transition:
+    transform 0.52s var(--ease-liquid),
+    width 0.52s var(--ease-liquid),
+    background 0.4s var(--ease-fluid),
+    box-shadow 0.4s var(--ease-fluid);
+}
+
+.nav-indicator.is-morphing {
+  animation: dropletStretch 0.52s var(--ease-liquid);
+}
+
+@keyframes dropletStretch {
+  0% {
+    scale: 1 1;
+    border-radius: 999px;
+  }
+  38% {
+    scale: 1.24 0.84;
+    border-radius: 42px;
+  }
+  72% {
+    scale: 0.94 1.05;
+    border-radius: 999px;
+  }
+  100% {
+    scale: 1 1;
+    border-radius: 999px;
+  }
 }
 
 .nav-links a {
   position: relative;
-  color: var(--text);
-  font-size: 10px;
-  letter-spacing: 2px;
+  z-index: 2;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 4px 0;
-  opacity: 0.88;
-  transition: opacity .35s var(--ease-fluid), color .35s var(--ease-fluid);
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform .45s var(--ease-fluid);
+  letter-spacing: 0.2px;
+  color: var(--pill-text);
+  white-space: nowrap;
+  user-select: none;
+  transition: color .3s var(--ease-fluid);
 }
 
 .nav-links a:hover {
-  opacity: 1;
-  color: var(--accent);
+  color: #ffffff;
 }
 
-.nav-links a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.theme-button {
-  height: 30px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  font-size: 9px;
+.nav-links a.active {
+  color: var(--pill-active-text);
   font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: border-color .35s var(--ease-fluid), background .35s var(--ease-fluid), color .35s var(--ease-fluid);
 }
 
-.theme-button:hover {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
-.contact-link {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--accent);
-  font-weight: 700;
-  transition: opacity .35s var(--ease-fluid);
-}
-
-.contact-link:hover {
-  opacity: 0.72;
-}
-
-.menu-button {
-  display: none;
-  color: var(--text);
-  background: none;
-  border: 0;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-/* HERO */
+/* HERO & LUZ QUE SOME AO DESCER */
 
 .hero {
   min-height: 100vh;
@@ -244,11 +288,96 @@ header {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 120px 30px 90px;
+  padding: 120px 30px 120px;
   position: relative;
+  overflow: hidden;
+}
+
+.hero-aura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 0.15s linear;
+}
+
+.aura-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(115px);
+  will-change: transform;
+}
+
+.aura-orb.one {
+  width: min(68vw, 760px);
+  height: min(68vw, 760px);
+  top: -12%;
+  left: 14%;
+  background: radial-gradient(circle, var(--aura-2) 0%, transparent 70%);
+  animation: driftOne 16s ease-in-out infinite alternate;
+}
+
+.aura-orb.two {
+  width: min(58vw, 640px);
+  height: min(58vw, 640px);
+  top: 8%;
+  right: 10%;
+  background: radial-gradient(circle, var(--aura-1) 0%, transparent 72%);
+  animation: driftTwo 20s ease-in-out infinite alternate;
+}
+
+/* LUZES PONTUAIS EM SEÇÕES ESPECÍFICAS */
+.section-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 1.3s var(--ease-fluid), transform 1.5s var(--ease-fluid);
+}
+
+.section-glow.active-glow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.section-glow.projects-glow {
+  width: min(56vw, 640px);
+  height: min(56vw, 640px);
+  top: 18%;
+  right: -12%;
+  background: radial-gradient(circle, var(--aura-2) 0%, transparent 72%);
+}
+
+.section-glow.contact-glow {
+  width: min(62vw, 720px);
+  height: min(62vw, 720px);
+  bottom: -24%;
+  left: 50%;
+  margin-left: calc(min(62vw, 720px) / -2);
+  background: radial-gradient(circle, var(--aura-1) 0%, transparent 70%);
+}
+
+@keyframes driftOne {
+  0% { transform: translate3d(-4%, -3%, 0) scale(1); }
+  50% { transform: translate3d(6%, 5%, 0) scale(1.08); }
+  100% { transform: translate3d(-2%, 8%, 0) scale(0.96); }
+}
+
+@keyframes driftTwo {
+  0% { transform: translate3d(4%, 2%, 0) scale(1.04); }
+  50% { transform: translate3d(-7%, -4%, 0) scale(0.95); }
+  100% { transform: translate3d(3%, -6%, 0) scale(1.06); }
 }
 
 .hero-content {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1400px;
   margin: auto;
@@ -259,14 +388,13 @@ header {
   letter-spacing: 4.5px;
   color: var(--muted);
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 28px;
 }
 
 .hero h1 {
   font-family: "Cormorant Garamond", serif;
   font-weight: 400;
-  font-style: normal;
   font-size: clamp(78px, 14.5vw, 210px);
   letter-spacing: -.045em;
   line-height: .88;
@@ -275,7 +403,6 @@ header {
 }
 
 .hero h1 span {
-  font-style: normal;
   font-weight: 400;
   color: var(--accent);
   padding-right: 0.04em;
@@ -329,25 +456,13 @@ header {
   transform: translate(3px, -3px);
 }
 
-.hero-footer {
-  position: absolute;
-  bottom: 34px;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 50px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 2.2px;
-}
-
 /* GENERAL SECTIONS */
 
 section.content-section {
   padding: 135px 0;
   border-top: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
 }
 
 .section-top {
@@ -370,7 +485,6 @@ section.content-section {
 
 .section-title em {
   font-family: "Cormorant Garamond", serif;
-  font-style: normal;
   font-size: 1.12em;
   color: var(--accent);
 }
@@ -382,7 +496,7 @@ section.content-section {
   line-height: 1.9;
 }
 
-/* ABOUT (EDITORIAL ASYMMETRY) */
+/* ABOUT */
 
 .about-grid {
   display: grid;
@@ -402,7 +516,6 @@ section.content-section {
 
 .about-statement em {
   font-family: "Cormorant Garamond", serif;
-  font-style: normal;
   font-size: 1.15em;
   color: var(--accent);
 }
@@ -424,7 +537,6 @@ section.content-section {
   border-top: 1px solid var(--line);
   color: var(--text);
   font-family: "Cormorant Garamond", serif;
-  font-style: normal;
   font-weight: 500;
   font-size: 30px;
 }
@@ -433,7 +545,6 @@ section.content-section {
   display: block;
   margin-top: 8px;
   font-family: "DM Sans", sans-serif;
-  font-style: normal;
   color: var(--accent);
   font-size: 9px;
   font-weight: 600;
@@ -495,7 +606,7 @@ section.content-section {
   transform: translate(4px, -4px);
 }
 
-/* PROJECTS (ARCHIVE / LOOKBOOK) */
+/* PROJECTS */
 
 .projects {
   display: grid;
@@ -556,7 +667,6 @@ section.content-section {
 
 .preview-title em {
   font-family: "Cormorant Garamond", serif;
-  font-style: normal;
   font-size: 1.15em;
   color: var(--accent);
 }
@@ -693,6 +803,8 @@ body.dark .project-image.four {
 .contact {
   padding: 155px 0;
   border-top: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
 }
 
 .contact-layout {
@@ -700,6 +812,8 @@ body.dark .project-image.four {
   justify-content: space-between;
   align-items: flex-end;
   gap: 50px;
+  position: relative;
+  z-index: 1;
 }
 
 .contact h2 {
@@ -714,7 +828,6 @@ body.dark .project-image.four {
 
 .contact h2 em {
   font-family: "Cormorant Garamond", serif;
-  font-style: normal;
   font-size: 1.12em;
   color: var(--accent);
 }
@@ -760,7 +873,9 @@ body.dark .contact-button {
 footer {
   background: var(--footer);
   border-top: 1px solid var(--line);
-  padding: 36px 0;
+  padding: 36px 0 112px;
+  position: relative;
+  z-index: 1;
 }
 
 .footer-content {
@@ -778,7 +893,6 @@ footer {
 }
 
 .footer-logo span {
-  font-style: normal;
   font-weight: 500;
   color: var(--accent);
 }
@@ -824,6 +938,7 @@ footer {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+    animation: none !important;
   }
 
   .reveal {
@@ -835,14 +950,6 @@ footer {
 /* MOBILE */
 
 @media(max-width: 860px) {
-  .nav-links {
-    gap: 18px;
-  }
-
-  .nav-links a {
-    font-size: 9px;
-  }
-
   .about-grid {
     gap: 50px;
   }
@@ -853,45 +960,52 @@ footer {
 }
 
 @media(max-width: 640px) {
-  .container,
-  .nav {
+  .container {
     width: calc(100% - 42px);
   }
 
-  header {
-    height: 68px;
+  .top-brand {
+    top: 20px;
+    padding: 0 21px;
+  }
+
+  .top-status {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+  }
+
+  .floating-header {
+    bottom: 18px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .pill-nav {
+    padding: 5px;
+    gap: 2px;
+  }
+
+  .theme-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
   }
 
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: var(--glass);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
-    border-bottom: 1px solid var(--line);
-    padding: 26px 24px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .nav-links.open {
-    display: flex;
-  }
-
-  .contact-link {
+  .nav-links::-webkit-scrollbar {
     display: none;
   }
 
-  .menu-button {
-    display: block;
+  .nav-links a {
+    padding: 7px 10px;
+    font-size: 11px;
   }
 
   .hero {
-    padding: 110px 18px 100px;
+    padding: 110px 18px 115px;
   }
 
   .hero h1 {
@@ -907,12 +1021,6 @@ footer {
   .hero-description {
     max-width: 340px;
     font-size: 13px;
-  }
-
-  .hero-footer {
-    padding: 0 22px;
-    font-size: 7px;
-    letter-spacing: 1.2px;
   }
 
   section.content-section {
@@ -1004,6 +1112,10 @@ footer {
     letter-spacing: -2.2px;
   }
 
+  footer {
+    padding-bottom: 96px;
+  }
+
   .footer-content {
     flex-direction: column;
     align-items: flex-start;
@@ -1014,25 +1126,33 @@ footer {
 
 <body>
 
-<header>
-  <nav class="nav">
-    <a href="#inicio" class="logo-small">Ocean<span>Studio</span>®</a>
+<!-- LUZ DA CAPA (SOME CONFORME VOCÊ ROLA PARA BAIXO) -->
+<div class="hero-aura" id="heroAura" aria-hidden="true">
+  <div class="aura-orb one"></div>
+  <div class="aura-orb two"></div>
+</div>
+
+<!-- ASSINATURA DISCRETA NO TOPO -->
+<div class="top-brand">
+  <a href="#inicio">Ocean<span>Studio</span>®</a>
+  <span class="top-status">ADRIAN ARAÚJO · 2026</span>
+</div>
+
+<!-- HEADER FLUTUANTE INFERIOR EM CÁPSULA -->
+<header class="floating-header" id="floatingHeader">
+  <nav class="pill-nav" aria-label="Navegação principal">
+    <button class="theme-toggle" id="themeButton" aria-label="Alternar tema">☾</button>
 
     <div class="nav-links" id="navLinks">
-      <a href="#inicio">INÍCIO</a>
-      <a href="#sobre">SOBRE</a>
-      <a href="#servicos">SERVIÇOS</a>
-      <a href="#projetos">ARQUIVO</a>
-      <a href="#processo">PROCESSO</a>
-    </div>
-
-    <div class="nav-right">
-      <a href="#contato" class="contact-link">CONTATO ↗</a>
-      <button class="theme-button" id="themeButton" aria-label="Alternar tema">DARK</button>
-      <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <div class="nav-indicator" id="navIndicator"></div>
+      <a href="#inicio" data-section="inicio" class="active">Início</a>
+      <a href="#sobre" data-section="sobre">Sobre</a>
+      <a href="#servicos" data-section="servicos">Serviços</a>
+      <a href="#projetos" data-section="projetos">Arquivo</a>
+      <a href="#processo" data-section="processo">Processo</a>
+      <a href="#contato" data-section="contato">Contato</a>
     </div>
   </nav>
-  <div class="scroll-progress" id="scrollProgress"></div>
 </header>
 
 <main>
@@ -1054,11 +1174,6 @@ footer {
           EXPLORAR ARQUIVO <span>↗</span>
         </a>
       </div>
-    </div>
-
-    <div class="hero-footer">
-      <span>ADRIAN ARAÚJO · WEB DEVELOPER</span>
-      <span>EDIÇÃO 01 — DIGITAL ATELIER</span>
     </div>
   </section>
 
@@ -1151,6 +1266,8 @@ footer {
 
   <!-- PROJETOS -->
   <section class="content-section" id="projetos">
+    <div class="section-glow projects-glow" aria-hidden="true"></div>
+
     <div class="container">
       <div class="section-top reveal">
         <div>
@@ -1285,6 +1402,8 @@ footer {
 
   <!-- CONTATO -->
   <section class="contact" id="contato">
+    <div class="section-glow contact-glow" aria-hidden="true"></div>
+
     <div class="container contact-layout">
       <div class="reveal">
         <p class="eyebrow"><span>05</span> / COMISSÕES & PROJETOS</p>
@@ -1336,7 +1455,7 @@ footer {
   function setTheme(value) {
     const isDark = value === "dark";
     document.body.classList.toggle("dark", isDark);
-    themeButton.textContent = isDark ? "LIGHT" : "DARK";
+    themeButton.textContent = isDark ? "☀" : "☾";
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -1355,35 +1474,155 @@ footer {
     setTheme(theme);
   });
 
-  // MENU MOBILE
-  const menuButton = document.getElementById("menuButton");
-  const navLinks = document.getElementById("navLinks");
+  // INDICADOR GOTA DESLIZANTE + CONTROLE DE LUZES POR ZONA
+  const floatingHeader = document.getElementById("floatingHeader");
+  const heroAura = document.getElementById("heroAura");
+  const navLinksContainer = document.getElementById("navLinks");
+  const navIndicator = document.getElementById("navIndicator");
+  const navItems = Array.from(navLinksContainer.querySelectorAll("a[data-section]"));
+  const sections = navItems
+    .map(link => document.getElementById(link.dataset.section))
+    .filter(Boolean);
 
-  menuButton.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuButton.textContent = open ? "×" : "☰";
-    menuButton.setAttribute("aria-expanded", String(open));
-  });
+  let activeSectionId = "inicio";
+  let isClickScrolling = false;
+  let clickLockTimer = null;
 
-  navLinks.querySelectorAll("a").forEach(link => {
+  function triggerDropletMorph() {
+    if (!navIndicator) return;
+    navIndicator.classList.remove("is-morphing");
+    void navIndicator.offsetWidth; // Reinicia a animação de gota suavemente
+    navIndicator.classList.add("is-morphing");
+  }
+
+  function moveIndicator(activeLink, animateDroplet = true) {
+    if (!activeLink || !navIndicator) return;
+    if (animateDroplet) {
+      triggerDropletMorph();
+    }
+    navIndicator.style.width = `${activeLink.offsetWidth}px`;
+    navIndicator.style.transform = `translate3d(${activeLink.offsetLeft}px, 0, 0)`;
+  }
+
+  function setActiveSection(id, options = { animate: true, centerMobile: false }) {
+    if (!id || (id === activeSectionId && options.animate)) return;
+    const changed = id !== activeSectionId;
+    activeSectionId = id;
+    let activeLink = null;
+
+    navItems.forEach(link => {
+      const isMatch = link.dataset.section === id;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) activeLink = link;
+    });
+
+    if (activeLink) {
+      moveIndicator(activeLink, changed && options.animate);
+
+      // Centraliza apenas no mobile se a barra horizontal tiver scroll
+      if (options.centerMobile && navLinksContainer.scrollWidth > navLinksContainer.clientWidth) {
+        const targetScroll = activeLink.offsetLeft - (navLinksContainer.clientWidth / 2) + (activeLink.offsetWidth / 2);
+        navLinksContainer.scrollTo({ left: targetScroll, behavior: "smooth" });
+      }
+    }
+  }
+
+  // Clique direto sem travar nas seções intermediárias
+  navItems.forEach(link => {
     link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuButton.textContent = "☰";
-      menuButton.setAttribute("aria-expanded", "false");
+      const targetId = link.dataset.section;
+      isClickScrolling = true;
+      clearTimeout(clickLockTimer);
+
+      setActiveSection(targetId, { animate: true, centerMobile: true });
+
+      clickLockTimer = setTimeout(() => {
+        isClickScrolling = false;
+      }, 950);
     });
   });
 
-  // BARRA DE PROGRESSO DE LEITURA
-  const scrollProgress = document.getElementById("scrollProgress");
+  // Atualiza luz da capa, brilho no fim da página e seção ativa no scroll
+  let ticking = false;
+
+  function updateOnScroll() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const winH = window.innerHeight;
+    const docH = document.documentElement.scrollHeight;
+
+    // 1. Luz do início desaparece gradualmente ao descer
+    if (heroAura) {
+      const fadeEnd = winH * 0.85;
+      const auraOpacity = Math.max(0, Math.min(1, 1 - (scrollY / fadeEnd)));
+      heroAura.style.opacity = auraOpacity.toFixed(3);
+    }
+
+    // 2. Luz acende no header quando chega ao fim da página
+    const nearBottom = winH + scrollY >= docH - 90;
+    if (floatingHeader) {
+      floatingHeader.classList.toggle("at-bottom", nearBottom);
+    }
+
+    // 3. Detecta seção atual apenas se não estiver em rolagem de clique
+    if (!isClickScrolling) {
+      if (nearBottom && sections.length) {
+        setActiveSection(sections[sections.length - 1].id, { animate: true, centerMobile: true });
+      } else {
+        const scrollPos = scrollY + winH * 0.42;
+        let currentId = sections[0]?.id || "inicio";
+
+        for (const section of sections) {
+          if (section.offsetTop <= scrollPos) {
+            currentId = section.id;
+          }
+        }
+
+        if (currentId !== activeSectionId) {
+          setActiveSection(currentId, { animate: true, centerMobile: true });
+        }
+      }
+    }
+
+    ticking = false;
+  }
 
   window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollProgress.style.width = `${progress}%`;
+    if (!ticking) {
+      window.requestAnimationFrame(updateOnScroll);
+      ticking = true;
+    }
   }, { passive: true });
 
-  // ANIMAÇÃO SUAVE DE ENTRADA
+  // Posiciona pílula inicial sem animação de esticar
+  function initIndicator() {
+    const initialLink = navItems.find(l => l.dataset.section === activeSectionId);
+    moveIndicator(initialLink, false);
+  }
+
+  window.addEventListener("load", initIndicator);
+  window.addEventListener("resize", initIndicator);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(initIndicator);
+  }
+
+  initIndicator();
+
+  // LUZES PONTUAIS NAS SEÇÕES ESPECÍFICAS AO ENTRAR NA TELA
+  const sectionGlows = document.querySelectorAll(".section-glow");
+  if ("IntersectionObserver" in window && sectionGlows.length) {
+    const glowObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle("active-glow", entry.isIntersecting);
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    sectionGlows.forEach(glow => glowObserver.observe(glow));
+  }
+
+  // ANIMAÇÃO SUAVE DE ENTRADA DOS ELEMENTOS
   const elements = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
