@@ -755,7 +755,7 @@ body.dark .service:focus-within {
 }
 
 .contact-info {
-  max-width: 340px;
+  max-width: 360px;
 }
 
 .contact-info p {
@@ -803,8 +803,9 @@ body.dark .contact-button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   font-size: 12px;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   color: var(--muted);
   transition: color .3s var(--ease-fluid), transform .35s var(--ease-fluid);
 }
@@ -815,6 +816,7 @@ body.dark .contact-button {
   letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .contact-channel:hover {
@@ -1191,9 +1193,17 @@ footer {
             <strong>WhatsApp</strong>
             <span>(64) 99956-0610 ↗</span>
           </a>
+          <a class="contact-channel" href="mailto:oceanstudio.digital@gmail.com">
+            <strong>E-mail</strong>
+            <span>oceanstudio.digital@gmail.com ↗</span>
+          </a>
           <a class="contact-channel" href="https://instagram.com/oceanstudio_ofc" target="_blank" rel="noopener noreferrer">
             <strong>Instagram</strong>
             <span>@oceanstudio_ofc ↗</span>
+          </a>
+          <a class="contact-channel" href="https://github.com/araujoocean" target="_blank" rel="noopener noreferrer">
+            <strong>GitHub</strong>
+            <span>github.com/araujoocean ↗</span>
           </a>
         </div>
       </div>
